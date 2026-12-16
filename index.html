@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nafas | نَفَس — Respiratory Health Education</title>
+  <meta name="theme-color" content="#0b192c" />
+  <meta name="description" content="Nafas bilingual respiratory health education and self-monitoring app for asthma and COPD." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Cairo & Tajawal Arabic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            respTeal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            respNavy: {
+              700: '#1d3557',
+              800: '#142640',
+              900: '#0b192c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f3f7f9;
+      color: #0b192c;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e8eff3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8ba8b7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0d9488;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.4s infinite ease-in-out;
+    }
+
+    .focus-ring:focus-visible { outline: 3px solid #14b8a6; outline-offset: 3px; }
+    button, input, select, textarea { touch-action: manipulation; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      #printReportModal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #printReportCard {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- Top Clinical & Educational Disclaimer Banner -->
+  <div class="bg-amber-50 border-b-2 border-amber-300 text-amber-950 px-3 sm:px-6 py-2.5 no-print">
+    <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2.5 text-xs sm:text-sm font-semibold leading-relaxed">
+      <i data-lucide="shield-alert" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5 sm:mt-0"></i>
+      <p>
+        <span class="font-extrabold underline decoration-amber-600/60">تنويه سريري وتثقيفي:</span>
+        تطبيق <span class="font-bold">نَفَسْ (Nafas)</span> أداة تثقيفية صحية داعمة للرعاية الذاتية لمرضى الربو والانسداد الرئوي المزمن بإشراف التمريض والصحة المجتمعية؛ وهو يدعم ولا يبدل التقييم السريري أو الخطة العلاجية المعتمدة من الطبيب، ولا يحدد أو يغير جرعات الأدوية أو البخاخات. في حال ضيق التنفس الشديد أو أعراض الخطر يجب طلب الرعاية الطارئة فوراً.
+      </p>
+    </div>
+  </div>
+
+  <!-- Header & Brand Identity -->
+  <header class="bg-gradient-to-l from-respNavy-900 via-respNavy-800 to-respTeal-800 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Title & Badge -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="bg-teal-400/20 border border-teal-300/40 p-3 rounded-2xl shrink-0">
+            <i data-lucide="wind" class="w-8 h-8 sm:w-9 sm:h-9 text-teal-300"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="bg-teal-400/20 text-teal-200 border border-teal-300/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                التثقيف الصحي • تمريض صحة البالغين والمجتمع
+              </span>
+              <span class="bg-white/10 text-slate-200 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                الربو (Asthma) • الانسداد الرئوي المزمن (COPD)
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
+              نَفَسْ — <span class="text-teal-300">التثقيف الصحي وسلامة التنفس لمرضى الربو والانسداد الرئوي المزمن</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+              منصة تفاعلية لتدريب تقنية البخاخات، متابعة الأعراض وذروة الجريان الزفيري، الوقاية من المهيجات، والتواصل مع فريق التمريض
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="languageToggle" onclick="toggleLanguage()" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm px-3.5 py-3 rounded-xl transition cursor-pointer" aria-label="Switch language">English</button>
+          <button
+            onclick="openReportModal()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-teal-400 hover:bg-teal-300 active:bg-teal-500 text-slate-950 font-extrabold text-sm px-4 py-3 rounded-xl shadow-md transition cursor-pointer">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+            <span>تقرير المتابعة / طباعة</span>
+          </button>
+          <button
+            onclick="openTeamModal()"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm px-3.5 py-3 rounded-xl transition cursor-pointer">
+            <i data-lucide="users" class="w-5 h-5 text-teal-300"></i>
+            <span>فريق المشروع</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Team Strip -->
+      <div class="mt-4 pt-3.5 border-t border-white/15">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-teal-200 flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            طلاب مشروع التثقيف الصحي التمريضي:
+          </span>
+          <span class="text-[11px] text-slate-300 hidden sm:inline">
+            تطبيق إلكتروني تثقيفي — دعم الرعاية الذاتية التنفسية
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 sm:gap-2 text-xs">
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">عمر ربيع الشراري</span>
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">عمر حامد سعود الشراري - <span dir="ltr" class="font-mono text-teal-200">202511938</span></span>
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">مبارك علي مبارك الشراري - <span dir="ltr" class="font-mono text-teal-200">202430216</span></span>
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">راشد محمد ملوح الهملان - <span dir="ltr" class="font-mono text-teal-200">202430097</span></span>
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">أحمد فرحان محمد الشراري - <span dir="ltr" class="font-mono text-teal-200">202514290</span></span>
+          <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg font-semibold">عبدالرحمن ضيف الله الشراري - <span dir="ltr" class="font-mono text-teal-200">202514267</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Red-Flag Emergency Banner -->
+  <div id="liveAlertBanner" class="hidden bg-red-600 text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="bg-white/20 p-2 rounded-xl shrink-0 animate-pulse-gentle">
+          <i data-lucide="siren" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <p id="liveAlertTitle" class="font-extrabold text-sm sm:text-base"></p>
+          <p id="liveAlertBody" class="text-xs sm:text-sm text-red-50 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+        <button onclick="switchTab('emergency')" class="bg-white text-red-700 hover:bg-red-50 font-extrabold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
+          خطوات الطوارئ الحمراء
+        </button>
+        <button onclick="dismissAlertBanner()" class="bg-red-800/70 hover:bg-red-800 text-white font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
+          إخفاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Tabs -->
+  <nav aria-label="وحدات التثقيف والرعاية الذاتية التنفسية" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6">
+      <div id="navTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5">
+        <button data-tab="inhaler" onclick="switchTab('inhaler')"
+          class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>١. مدرب البخاخات (pMDI / DPI)</span>
+        </button>
+
+        <button data-tab="tracker" onclick="switchTab('tracker')"
+          class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="activity" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>٢. سجل الأعراض وذروة الجريان</span>
+        </button>
+
+        <button data-tab="triggers" onclick="switchTab('triggers')"
+          class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="cloud-fog" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>٣. المهيجات والغبار والطقس</span>
+        </button>
+
+        <button data-tab="education" onclick="switchTab('education')"
+          class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="book-open-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>٤. الدروس والاختبار المعرفي</span>
+        </button>
+
+        <button data-tab="emergency" onclick="switchTab('emergency')"
+          class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="alert-triangle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>٥. الطوارئ والتقرير التمريضي</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Quick Summary KPI Strip -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- KPI 1: Inhaler Technique Readiness -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500">إتقان خطوات البخاخ</p>
+          <p id="kpiInhalerVal" class="text-xl sm:text-2xl font-extrabold text-respNavy-900 mt-0.5">0 / 0</p>
+          <span id="kpiInhalerBadge" class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">تدريب عملي</span>
+        </div>
+        <div class="bg-teal-50 text-teal-700 p-3 rounded-xl">
+          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- KPI 2: Latest Zone / Peak Flow -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500">حالة التنفس / الذروة</p>
+          <p id="kpiZoneVal" class="text-xl sm:text-2xl font-extrabold text-respNavy-900 mt-0.5">-- <span class="text-xs font-semibold text-slate-500">L/min</span></p>
+          <span id="kpiZoneBadge" class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">بانتظار القياس</span>
+        </div>
+        <div class="bg-sky-50 text-sky-700 p-3 rounded-xl">
+          <i data-lucide="gauge" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- KPI 3: Trigger Shield Score -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500">إجراءات الوقاية اليومية</p>
+          <p id="kpiShieldVal" class="text-xl sm:text-2xl font-extrabold text-respNavy-900 mt-0.5">0 / 5</p>
+          <span class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">تقليل المهيجات</span>
+        </div>
+        <div class="bg-emerald-50 text-emerald-700 p-3 rounded-xl">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- KPI 4: Knowledge Quiz -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500">نتيجة الاختبار المعرفي</p>
+          <p id="kpiQuizVal" class="text-xl sm:text-2xl font-extrabold text-respNavy-900 mt-0.5">--%</p>
+          <span class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">تقييم تثقيفي</span>
+        </div>
+        <div class="bg-amber-50 text-amber-700 p-3 rounded-xl">
+          <i data-lucide="award" class="w-6 h-6"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 no-print" aria-label="Data management">
+    <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div><p class="font-extrabold text-sm text-respNavy-900" id="dataToolsTitle">إدارة بياناتك</p><p class="text-xs text-slate-500" id="dataToolsHint">البيانات محفوظة على هذا الجهاز فقط. أنشئ نسخة احتياطية لنقلها أو الاحتفاظ بها.</p></div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportBackup()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl">تصدير نسخة احتياطية</button>
+        <button onclick="document.getElementById('backupFileInput').click()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3.5 py-2.5 rounded-xl">استعادة نسخة</button>
+        <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)" />
+      </div>
+    </div>
+    <p id="backupFeedback" role="status" aria-live="polite" class="text-xs font-bold mt-2 text-teal-800 hidden"></p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 no-print">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: INTERACTIVE INHALER TRAINER (pMDI & DPI + SPACER) -->
+    <!-- ========================================================= -->
+    <section id="tab-inhaler" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 flex items-center gap-2">
+              <span class="bg-teal-100 text-teal-800 p-2 rounded-xl"><i data-lucide="sparkles" class="w-6 h-6"></i></span>
+              مدرب تقنية استخدام البخاخات التفاعلي (pMDI و DPI) وإرشادات المباعد (Spacer)
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              الخطأ الشائع في تقنية الاستنشاق يقلل وصول الدواء إلى الشعب الهوائية؛ راجع الخطوات خطوة بخطوة وحدد ما أتممته للتدريب العملي.
+            </p>
+          </div>
+
+          <!-- Device Switcher -->
+          <div class="flex flex-wrap gap-2">
+            <button id="btnDevicePMDI" onclick="selectInhalerDevice('pmdi')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-xs">
+              بخاخ الرذاذ المضغوط (pMDI)
+            </button>
+            <button id="btnDeviceDPI" onclick="selectInhalerDevice('dpi')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 hover:bg-teal-50 text-slate-700">
+              بخاخ المسحوق الجاف (DPI)
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Progress Bar -->
+        <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-respNavy-900 mb-2">
+            <span id="inhalerDeviceTitle">خطوات بخاخ الرذاذ المضغوط (pMDI) مع المباعد إن وُجد</span>
+            <span id="inhalerProgressLabel" class="text-teal-700">0 / 6 خطوات</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+            <div id="inhalerProgressBar" class="bg-teal-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Checklist Steps -->
+        <div id="inhalerStepsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Spacer Guidance & Post-Inhaler Mouth Rinse -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-7 pt-6 border-t border-slate-100">
+          <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-5">
+            <h3 class="text-base sm:text-lg font-extrabold text-sky-950 flex items-center gap-2 mb-2.5">
+              <i data-lucide="info" class="w-5 h-5 text-sky-700"></i>
+              لماذا يُنصح باستخدام المباعد (Spacer) مع بخاخ pMDI؟
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-sky-950 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-sky-700">•</span>
+                <span>يقلل ترسب رذاذ الدواء في الفم والحلق ويزيد وصوله إلى مجاري التنفس السفلية.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-sky-700">•</span>
+                <span>يخفف من صعوبة تنسيق الضغط على البخاخ مع الشهيق، خاصة وقت ضيق التنفس أو لدى كبار السن.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-sky-700">•</span>
+                <span>يُغسل المباعد بماء فاتر وصابون لطيف دورياً ويُترك ليجف في الهواء دون مسحه بمنشفة تسبب كهرباء ساكنة.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-teal-50/80 border-2 border-teal-200 rounded-2xl p-5">
+            <h3 class="text-base sm:text-lg font-extrabold text-teal-950 flex items-center gap-2 mb-2.5">
+              <i data-lucide="droplets" class="w-5 h-5 text-teal-700"></i>
+              الفرق بين الموسع الإسعافي وبخاخ الكورتيكوستيرويد والمضمضة
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-teal-950 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-teal-700">•</span>
+                <span><strong>المضمضة بعد الكورتيكوستيرويد المستنشق:</strong> تمضمض بالماء ثم ابصقه بعد استخدام البخاخات الوقائية المحتوية على كورتيكوستيرويد للوقاية من بحة الصوت أو فطريات الفم.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-teal-700">•</span>
+                <span><strong>تفرقة البخاخات:</strong> اعرف جيداً أي بخاخ للوقاية اليومية المنتظمة وأيها للإغاثة السريعة عند الأعراض حسب خطة طبيبك.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-extrabold text-teal-700">•</span>
+                <span><strong>تجنب الرطوبة في DPI:</strong> بخاخات المسحوق الجاف لا تُرجّ ولا يُنفخ فيها ولا تُحفظ في أماكن رطبة كالحمام.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: SYMPTOM & PEAK FLOW / BREATHING TRAFFIC LIGHT     -->
+    <!-- ========================================================= -->
+    <section id="tab-tracker" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 flex items-center gap-2">
+              <span class="bg-sky-100 text-sky-800 p-2 rounded-xl"><i data-lucide="activity" class="w-6 h-6"></i></span>
+              سجل الأعراض ومقياس ذروة الجريان الزفيري (PEF) بنظام الألوان المرورية
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              سجّل درجة ضيق التنفس وقراءة ذروة الجريان الزفيري (L/min) مقارنة بأفضل قراءة شخصية لك لتصنيف المنطقة الآمنة أو التحذيرية أو الخطرة.
+            </p>
+          </div>
+          <!-- Zone Legend -->
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              أخضر: تحكم جيد (≥ 80% من الأفضل)
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-full">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              أصفر: تنبيه/حذر (50–79% أو أعراض متوسطة)
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-red-50 text-red-800 border border-red-200 px-3 py-1.5 rounded-full">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+              أحمر: خطر (&lt; 50% أو ضيق شديد)
+            </span>
+          </div>
+        </div>
+
+        <form id="symptomForm" onsubmit="handleSymptomSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-5">
+          <div>
+            <label for="personalBestInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              أفضل قراءة شخصية (L/min)
+            </label>
+            <input id="personalBestInput" type="number" min="100" max="900" placeholder="أدخلها حسب خطة الرعاية"
+              oninput="previewZoneClassification()"
+              class="w-full px-4 py-3 text-base font-extrabold rounded-xl border-2 border-slate-200 focus:border-teal-600 focus:outline-none bg-slate-50 focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label for="pefInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              قراءة ذروة الزفير اليوم (L/min) <span class="text-red-600">*</span>
+            </label>
+            <input id="pefInput" type="number" min="40" max="900" required placeholder="مثال: 380"
+              oninput="previewZoneClassification()"
+              class="w-full px-4 py-3 text-base font-extrabold rounded-xl border-2 border-slate-200 focus:border-teal-600 focus:outline-none bg-slate-50 focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label for="dyspneaInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              شدة ضيق التنفس (٠–١٠)
+            </label>
+            <select id="dyspneaInput" onchange="previewZoneClassification()"
+              class="w-full px-3.5 py-3 text-sm font-bold rounded-xl border-2 border-slate-200 focus:border-teal-600 focus:outline-none bg-slate-50 focus:bg-white transition">
+              <option value="0">٠ — لا يوجد ضيق تنفس</option>
+              <option value="2">٢ — خفيف جداً أثناء المجهود</option>
+              <option value="5">٥ — متوسط / صفير أو سعال متكرر</option>
+              <option value="8">٨ — شديد / صعوبة إكمال الجمل</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="symptomNotesInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              ملاحظات / أعراض إضافية
+            </label>
+            <input id="symptomNotesInput" type="text" placeholder="مثال: استيقاظ ليلي أو تعرض لغبار"
+              class="w-full px-4 py-3 text-sm font-bold rounded-xl border-2 border-slate-200 focus:border-teal-600 focus:outline-none bg-slate-50 focus:bg-white transition" />
+          </div>
+
+          <div class="flex items-end">
+            <button type="submit"
+              class="w-full py-3.5 px-5 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-extrabold text-sm sm:text-base rounded-xl shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+              <i data-lucide="plus-circle" class="w-5 h-5"></i>
+              <span>حفظ القياس</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Classification Box -->
+        <div id="zoneLiveFeedback" class="mt-5 hidden rounded-2xl p-4 sm:p-5 border-2 transition-all"></div>
+      </div>
+
+      <!-- Trend Chart & History Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-respNavy-900 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-5 h-5 text-teal-600"></i>
+              منحنى ذروة الجريان الزفيري (L/min)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">متابعة القراءات الأخيرة لمساعدة فريق التمريض في تقييم الاستقرار التنفسي</p>
+          </div>
+          <div id="pefChartContainer" class="mt-4 bg-slate-50 rounded-2xl p-3 border border-slate-100 min-h-[220px] flex items-center justify-center">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-extrabold text-respNavy-900 flex items-center gap-2">
+              <i data-lucide="history" class="w-5 h-5 text-teal-600"></i>
+              سجل القياسات والأعراض المحفوظة
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="clearSymptomLogs()" class="text-xs font-bold bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                مسح السجل
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-100 text-xs font-extrabold text-slate-500">
+                  <th class="py-2.5 px-2">ذروة الزفير</th>
+                  <th class="py-2.5 px-2">المنطقة</th>
+                  <th class="py-2.5 px-2">ضيق التنفس</th>
+                  <th class="py-2.5 px-2">الملاحظات</th>
+                  <th class="py-2.5 px-2">الوقت</th>
+                  <th class="py-2.5 px-2 text-center">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="symptomHistoryBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: TRIGGERS, DUST, SMOKE & WEATHER GUIDE            -->
+    <!-- ========================================================= -->
+    <section id="tab-triggers" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="pb-5 border-b border-slate-100">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 flex items-center gap-2">
+            <span class="bg-amber-100 text-amber-800 p-2 rounded-xl"><i data-lucide="cloud-fog" class="w-6 h-6"></i></span>
+            دليل المهيجات التنفسية والغبار والدخان وتقلبات الطقس
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            التعرف على المهيجات البيئية والمنزلية وتطبيق إجراءات الوقاية اليومية يقلل من نوبات الربو وتفاقم الانسداد الرئوي المزمن.
+          </p>
+        </div>
+
+        <!-- Environmental & Household Triggers Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="wind" class="w-5 h-5 text-amber-600"></i>
+              <span>موجات الغبار والعواصف الترابية</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              أغلق النوافذ بإحكام أثناء الغبار، قلل الخروج غير الضروري، استخدم كمامة مناسبة عند الحاجة للخروج، واحتفظ ببخاخ الإغاثة الموصوف في متناول اليد.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="cigarette-off" class="w-5 h-5 text-red-600"></i>
+              <span>دخان التبغ والشيشة والبخور الكثيف</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              التدخين النشط والسلبي ودخان الحطب أو البخور المركز يهيّجان الشعب الهوائية بشدة ويسرّعان تدهور وظائف الرئة؛ يُنصح ببيئة منزلية خالية من الدخان.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="thermometer-snowflake" class="w-5 h-5 text-sky-600"></i>
+              <span>الهواء البارد والجاف وتقلبات الطقس</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              في الأجواء الباردة أو الجافة غطِّ الأنف والفم بوشاح خفيف أو كمامة لتدفئة وترطيب الهواء الداخل، وتجنب التغير المفاجئ الكبير في درجات الحرارة.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="home" class="w-5 h-5 text-teal-600"></i>
+              <span>عث الغبار والمنظفات والرائحة النفاذة</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              اغسل أغطية السرير بماء ساخن أسبوعياً، تجنب خلط المنظفات أو استخدام رذاذ قوي في أماكن مغلقة، وفعّل التهوية الجيدة عند التنظيف.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="virus" class="w-5 h-5 text-purple-600"></i>
+              <span>نزلات البرد والعدوى التنفسية</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              العدوى الفيروسية من أبرز أسباب تهيج الصدر؛ احرص على نظافة اليدين، وتابع اللقاحات الوقائية الموصى بها (كالإنفلونزا والمكورات الرئوية) حسب الإرشاد الطبي.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60">
+            <div class="flex items-center gap-2 font-extrabold text-respNavy-900 text-base mb-1.5">
+              <i data-lucide="heart" class="w-5 h-5 text-rose-600"></i>
+              <span>المجهود البدني والانفعال النفسي</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ابدأ النشاط البدني بإحماء تدريجي وتدرب على تمارين التنفس الهادئ (مثل تنفس الشفتين المزمومتين Pursed-Lip Breathing) للمساعدة في تهدئة النفس.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Daily Prevention Checklist -->
+        <div class="mt-7 pt-6 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-extrabold text-respNavy-900 flex items-center gap-2">
+              <i data-lucide="check-square" class="w-5 h-5 text-teal-600"></i>
+              قائمة الإجراءات الوقائية اليومية ضد المهيجات
+            </h3>
+            <span id="shieldCountBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">0 / 5 منجز</span>
+          </div>
+          <div id="triggerChecklistContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: MICRO-LESSONS & INTERACTIVE KNOWLEDGE QUIZ      -->
+    <!-- ========================================================= -->
+    <section id="tab-education" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="pb-5 border-b border-slate-100">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 flex items-center gap-2">
+            <span class="bg-teal-100 text-teal-800 p-2 rounded-xl"><i data-lucide="book-open-check" class="w-6 h-6"></i></span>
+            الدروس التثقيفية المصغّرة والاختبار المعرفي التفاعلي
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            بطاقات تثقيفية قصيرة بلغة واضحة للمرضى والأسرة حول فهم المرض والتنفس والوقاية، تليها أسئلة تقييمية فورية.
+          </p>
+        </div>
+
+        <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="activeLessonBox" class="mt-6 bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Knowledge Quiz -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-xl font-extrabold text-respNavy-900 flex items-center gap-2">
+              <i data-lucide="help-circle" class="w-6 h-6 text-teal-600"></i>
+              اختبار التثقيف الصحي لمرضى الربو والانسداد الرئوي المزمن
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">اختر الإجابة الأنسب لكل سؤال ثم اضغط «تحقق من إجاباتي».</p>
+          </div>
+          <span id="quizScorePill" class="bg-slate-100 text-slate-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full self-start sm:self-auto">
+            النتيجة: لم يُختبر بعد
+          </span>
+        </div>
+
+        <div id="quizContainer" class="space-y-5 mt-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button onclick="evaluateQuiz()"
+            class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+            <span>تحقق من إجاباتي</span>
+          </button>
+          <button onclick="resetQuiz()"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm px-5 py-3.5 rounded-xl transition cursor-pointer">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: RED-FLAG EMERGENCIES & NURSING SUMMARY REPORT     -->
+    <!-- ========================================================= -->
+    <section id="tab-emergency" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 flex items-center gap-2">
+              <span class="bg-red-100 text-red-800 p-2 rounded-xl"><i data-lucide="alert-triangle" class="w-6 h-6"></i></span>
+              العلامات الحمراء الطارئة وخطوات التصرف وتقرير المتابعة التمريضية
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              اعرف متى تكون الحالة طارئة تستدعي الإسعاف الفوري، وولّد تقريراً قابلاً للطباعة أو المشاركة لممرض المتابعة أو الطبيب.
+            </p>
+          </div>
+          <button onclick="openReportModal()"
+            class="bg-respNavy-800 hover:bg-respNavy-900 text-white font-extrabold text-sm px-5 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+            <i data-lucide="printer" class="w-5 h-5 text-teal-300"></i>
+            <span>فتح التقرير القابل للطباعة</span>
+          </button>
+        </div>
+
+        <!-- Red-Flag Signs & Action Steps -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+          <div class="border-2 border-red-300 bg-red-50/80 rounded-2xl p-5">
+            <h3 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2 mb-3">
+              <i data-lucide="siren" class="w-5 h-5 text-red-600"></i>
+              علامات حمراء تستدعي طلب الإسعاف / الطوارئ فوراً
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-red-950 leading-relaxed font-semibold">
+              <li>• ضيق نفس شديد أو متزايد بسرعة حتى أثناء الراحة أو الجلوس.</li>
+              <li>• عدم القدرة على إكمال جملة قصيرة دون أخذ نفس، أو سرعة شديدة في التنفس.</li>
+              <li>• عدم تحسن ملحوظ بعد استخدام بخاخ الإغاثة الموصوف حسب الخطة.</li>
+              <li>• زرقة في الشفتين أو الأظافر، أو نعاس شديد، أو تشوش ذهني، أو إرهاق حاد.</li>
+              <li>• ألم أو ضغط حاد في الصدر، أو ارتفاع حرارة مصحوب بتدهور التنفس.</li>
+            </ul>
+          </div>
+
+          <div class="border-2 border-teal-200 bg-teal-50/60 rounded-2xl p-5">
+            <h3 class="text-base sm:text-lg font-extrabold text-teal-950 flex items-center gap-2 mb-3">
+              <i data-lucide="life-buoy" class="w-5 h-5 text-teal-700"></i>
+              خطوات السلامة الداعمة أثناء انتظار الرعاية
+            </h3>
+            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-teal-950 leading-relaxed">
+              <li>ابقَ في وضعية جلوس مريحة تميل للأمام قليلاً لتسهيل حركة الصدر ولا تستلقِ مسطحاً.</li>
+              <li>حافظ على هدوئك قدر الإمكان وجرّب تنفس الشفتين المزمومتين (شهيق من الأنف وزفير بطيء من الفم).</li>
+              <li>استخدم بخاخ الإغاثة السريعة (مع المباعد إن وُجد) وفق الخطة المعتمدة من طبيبك.</li>
+              <li>اطلب من أحد أفراد الأسرة البقاء معك ومرافقتك إلى الطوارئ أو الاتصال بالإسعاف فوراً.</li>
+              <li><strong>تذكير مهم:</strong> هذا التطبيق داعم تثقيفي ولا يغني عن الطبيب أو الطوارئ ولا يحدد جرعات الدواء.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Inline Nursing Follow-up Summary Preview -->
+        <div class="mt-7 pt-6 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-extrabold text-respNavy-900 flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-teal-600"></i>
+              ملخص المتابعة التمريضية للمشاركة
+            </h3>
+            <button onclick="copySummaryToClipboard()"
+              class="inline-flex items-center gap-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-extrabold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>نسخ الملخص</span>
+            </button>
+          </div>
+          <div id="inlineSummaryPreview" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+          <p id="copyFeedbackMsg" class="text-xs font-bold text-emerald-700 mt-2 hidden">تم نسخ ملخص المتابعة التنفسية بنجاح.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Project & Student Team Footer -->
+  <footer class="bg-respNavy-900 text-slate-200 border-t border-respNavy-800 py-6 px-4 sm:px-6 mt-8 no-print">
+    <div class="max-w-7xl mx-auto space-y-3 text-xs sm:text-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <p class="font-extrabold text-white text-sm sm:text-base">
+            نَفَسْ — التثقيف الصحي وسلامة التنفس لمرضى الربو والانسداد الرئوي المزمن
+          </p>
+          <p class="text-slate-300 text-xs mt-0.5">
+            مشروع تطبيق إلكتروني في التثقيف الصحي التمريضي • يدعم التعلم الذاتي والمتابعة ولا يغني عن الرعاية السريرية أو تعديل الجرعات
+          </p>
+        </div>
+        <span class="text-xs bg-white/10 border border-white/15 px-3 py-1 rounded-full self-start md:self-auto text-teal-200 font-bold">
+          التثقيف الصحي التمريضي
+        </span>
+      </div>
+
+      <div class="pt-3 border-t border-white/10 text-xs text-slate-300 leading-relaxed">
+        <span class="font-bold text-teal-200">فريق الطلاب:</span>
+        عمر ربيع الشراري • عمر حامد سعود الشراري - <span dir="ltr" class="font-mono">202511938</span> • مبارك علي مبارك الشراري - <span dir="ltr" class="font-mono">202430216</span> • راشد محمد ملوح الهملان - <span dir="ltr" class="font-mono">202430097</span> • أحمد فرحان محمد الشراري - <span dir="ltr" class="font-mono">202514290</span> • عبدالرحمن ضيف الله الشراري - <span dir="ltr" class="font-mono">202514267</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: PRINTABLE / SHAREABLE NURSING SUMMARY REPORT       -->
+  <!-- ========================================================= -->
+  <div id="printReportModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-4 sm:p-6">
+    <div id="printReportCard" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8 text-slate-900">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b-2 border-teal-600">
+        <div>
+          <span class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+            تقرير متابعة تثقيفية — تطبيق نَفَسْ (Nafas)
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-respNavy-900 mt-2">
+            ملخص الرعاية الذاتية التنفسية لفريق التمريض والطبيب
+          </h3>
+          <p id="reportGeneratedDate" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button onclick="closeReportModal()" class="no-print p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer" aria-label="إغلاق">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="reportDynamicContent" class="mt-5 space-y-4 text-sm leading-relaxed">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-600">
+        <p class="font-bold text-slate-800">تنويه سريري:</p>
+        <p>هذا التقرير مخصص للمساندة التثقيفية وتوثيق المتابعة الذاتية، ولا يُعد بديلاً عن الفحص الطبي المباشر أو تعديل خطة الأدوية والبخاخات بواسطة الطبيب المختص.</p>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 no-print">
+        <button onclick="copySummaryToClipboard()"
+          class="inline-flex items-center gap-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-extrabold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>نسخ النص</span>
+        </button>
+        <button onclick="window.print()"
+          class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>طباعة / حفظ PDF</span>
+        </button>
+        <button onclick="closeReportModal()"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: TEAM MEMBERS INFO MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="teamModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-lg sm:text-xl font-extrabold text-respNavy-900 flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-teal-600"></i>
+          فريق إعداد مشروع التثقيف الصحي — نَفَسْ
+        </h3>
+        <button onclick="closeTeamModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+        مشروع تطبيق إلكتروني في التثقيف الصحي التمريضي لدعم الرعاية الذاتية وسلامة التنفس لمرضى الربو والانسداد الرئوي المزمن:
+      </p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">عمر ربيع الشراري</span>
+          <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">عضو الفريق</span>
+        </li>
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">عمر حامد سعود الشراري</span>
+          <span dir="ltr" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border">202511938</span>
+        </li>
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">مبارك علي مبارك الشراري</span>
+          <span dir="ltr" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border">202430216</span>
+        </li>
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">راشد محمد ملوح الهملان</span>
+          <span dir="ltr" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border">202430097</span>
+        </li>
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">أحمد فرحان محمد الشراري</span>
+          <span dir="ltr" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border">202514290</span>
+        </li>
+        <li class="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+          <span class="font-bold text-respNavy-900">عبدالرحمن ضيف الله الشراري</span>
+          <span dir="ltr" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border">202514267</span>
+        </li>
+      </ul>
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeTeamModal()" class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+          حسناً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEYS = {
+      SYMPTOMS: 'nafas_symptom_logs_v1',
+      INHALER: 'nafas_inhaler_checks_v1',
+      TRIGGERS: 'nafas_trigger_checks_v1',
+      QUIZ: 'nafas_quiz_score_v1'
+    };
+
+    const INHALER_STEPS = {
+      pmdi: [
+        { id: 'p1', step: '١', title: 'إزالة الغطاء وفحص فوهة البخاخ والمباعد (Spacer)', desc: 'تأكد من خلو الفوهة والمباعد من أي أجسام غريبة أو أوساخ.' },
+        { id: 'p2', step: '٢', title: 'رجّ البخاخ جيداً (٤–٥ مرات)', desc: 'لخلط الدواء بالتساوي قبل كل بخة (باستثناء الأنواع التي ينص دليلها على عدم الرجّ).' },
+        { id: 'p3', step: '٣', title: 'الزفير بهدوء بعيداً عن البخاخ لتفريغ الرئتين', desc: 'أخرج الهواء بلطف دون إجهاد قبل وضع المبسم.' },
+        { id: 'p4', step: '٤', title: 'إحكام الشفتين حول المبسم / المباعد والضغط مرة واحدة', desc: 'ابدأ بشهيق بطيء وعميق متزامن مع ضغطة واحدة على البخاخ.' },
+        { id: 'p5', step: '٥', title: 'حبس النفس لمدة تصل إلى ١٠ ثوانٍ (أو حسب الراحة)', desc: 'يساعد ذلك على ترسب الدواء في الشعب الهوائية، ثم أخرج النفس ببطء.' },
+        { id: 'p6', step: '٦', title: 'الانتظار ٣٠–٦٠ ثانية قبل بخة ثانية والمضمضة عند اللزوم', desc: 'إذا لزم بخة إضافية كرر الخطوات، وتمضمض بالماء وابصقه بعد بخاخات الكورتيكوستيرويد.' }
+      ],
+      dpi: [
+        { id: 'd1', step: '١', title: 'فتح البخاخ وتحضير الجرعة حسب نوع الجهاز', desc: 'اتبع آلية الفتح أو التحميل الخاصة بجهازك دون هزّه بعد التحميل أو النفخ بداخله.' },
+        { id: 'd2', step: '٢', title: 'إبقاء الجهاز أفقياً وتجنب الرطوبة', desc: 'احرص على بقاء المسحوق الجاف جافاً وعدم تعريضه للبخار أو الرطوبة.' },
+        { id: 'd3', step: '٣', title: 'الزفير بهدوء بعيداً عن الجهاز', desc: 'أفرغ الهواء بلطف بعيداً عن فوهة المسحوق الجاف.' },
+        { id: 'd4', step: '٤', title: 'إحكام الشفتين وأخذ شهيق سريع وعميق وقوي', desc: 'على عكس pMDI، يحتاج المسحوق الجاف إلى استنشاق سريع وعميق لسحب المسحوق للرئتين.' },
+        { id: 'd5', step: '٥', title: 'إبعاد الجهاز وحبس النفس ٥–١٠ ثوانٍ ثم الزفير ببطء', desc: 'حافظ على بقاء المسحوق داخل مجاري التنفس ثم أخرج النفس بهدوء.' },
+        { id: 'd6', step: '٦', title: 'إغلاق الغطاء والمضمضة بالماء عند استخدام كورتيكوستيرويد', desc: 'أغلق الجهاز لحماية الجرعة التالية، وتمضمض وابصق الماء إذا كان الدواء يحتوي على كورتيكوستيرويد.' }
+      ]
+    };
+
+    const TRIGGER_CHECK_ITEMS = [
+      { id: 't1', text: 'إبقاء النوافذ مغلقة وتجنب الخروج وقت الغبار أو العواصف الترابية' },
+      { id: 't2', text: 'تجنب التدخين والمدخنين والدخان الكثيف داخل المنزل' },
+      { id: 't3', text: 'تدفئة/ترطيب الهواء المستنشق عند برودة أو جفاف الطقس' },
+      { id: 't4', text: 'تأمين تهوية جيدة عند استخدام مواد التنظيف أو الروائح' },
+      { id: 't5', text: 'حمل بخاخ الإغاثة الموصوف في حقيبة/جيب قريب دائماً' }
+    ];
+
+    const MICRO_LESSONS = [
+      {
+        id: 'lesson_asthma_copd',
+        badge: 'فهم الحالة',
+        title: 'الربو والانسداد الرئوي المزمن: لماذا يهم التثقيف اليومي؟',
+        summary: 'كلا الحالتين تؤثران على مجاري الهواء والتنفس وتستفيدان بوضوح من الرعاية الذاتية المنتظمة.',
+        points: [
+          'في الربو يحدث التهاب وفرط تحسس وتضيق متقلب في الشعب الهوائية استجابة لمهيجات متعددة.',
+          'في الانسداد الرئوي المزمن (COPD) يوجد انسداد مستمر نسبياً في مجاري الهواء غالباً مرتبط بالتدخين أو التعرض للمهيجات المزمنة.',
+          'فهم الفرق بين البخاخ الوقائي اليومي وبخاخ الإغاثة السريعة يحمي من الاستخدام الخاطئ.'
+        ]
+      },
+      {
+        id: 'lesson_inhaler_skill',
+        badge: 'تقنية الاستنشاق',
+        title: 'أهمية التقنية الصحيحة للبخاخ واستخدام المباعد (Spacer)',
+        summary: 'كثير من ضعف التحكم بالأعراض يعود لطريقة استخدام البخاخ وليس لعدم كفاية الدواء.',
+        points: [
+          'تنسيق الشهيق مع ضغطة بخاخ pMDI أو سحب نفس قوي وعميق مع DPI يحدد وصول الدواء للرئة.',
+          'استخدام المباعد (Spacer) مع pMDI يقلل ترسب الدواء في الفم والحلق.',
+          'المضمضة بالماء وبصقه بعد بخاخ الكورتيكوستيرويد تقلل خطر الفطريات الفموية وبحة الصوت.'
+        ]
+      },
+      {
+        id: 'lesson_breathing',
+        badge: 'تمارين التنفس',
+        title: 'تنفس الشفتين المزمومتين وتهدئة ضيق التنفس',
+        summary: 'أسلوب تنفس بسيط يساعد على إبقاء مجاري الهواء مفتوحة لفترة أطول أثناء الزفير.',
+        points: [
+          'خذ شهيقاً هادئاً من الأنف لمدة ثانيتين تقريباً.',
+          'أخرج الهواء ببطء من الفم مع ضم الشفتين كأنك تنفخ بلطف (لمدة أطول من الشهيق).',
+          'يساعد هذا التمرين على تخفيف إحساس احتباس الهواء وتقليل التوتر.'
+        ]
+      },
+      {
+        id: 'lesson_action_plan',
+        badge: 'خطة العمل والسلامة',
+        title: 'مناطق الألوان المرورية ومتى نطلب الطوارئ؟',
+        summary: 'متابعة الأعراض وذروة الجريان الزفيري تساعد في التدخل المبكر قبل تفاقم النوبة.',
+        points: [
+          'المنطقة الخضراء تعني استقراراً جيداً مع الالتزام بالخطة الوقائية.',
+          'المنطقة الصفراء تعني تنبهاً مبكراً للأعراض أو انخفاض القراءة وتستدعي مراجعة الخطة والانتباه للمهيجات.',
+          'المنطقة الحمراء أو علامات الخطر الشديدة تعني طلب الرعاية الطبية الطارئة فوراً.'
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        question: '١. ما الفائدة الرئيسية لاستخدام المباعد (Spacer) مع بخاخ الرذاذ المضغوط (pMDI)؟',
+        options: [
+          'تقليل ترسب الدواء في الفم والحلق وتحسين وصوله إلى مجاري التنفس وتسهيل التنسيق',
+          'إلغاء الحاجة إلى استنشاق الدواء من الفم',
+          'زيادة جرعة الدواء تلقائياً دون وصفة'
+        ],
+        correct: 0,
+        explanation: 'المباعد (Spacer) يقلل ترسب الدواء في الفم والحلق ويساعد على وصوله بفاعلية أكبر إلى الشعب الهوائية.'
+      },
+      {
+        id: 'q2',
+        question: '٢. ماذا يُنصح بعد استخدام بخاخ يحتوي على كورتيكوستيرويد مستنشق؟',
+        options: [
+          'المضمضة بالماء وبصقه للمساعدة في الوقاية من الفطريات الفموية وبحة الصوت',
+          'شرب مشروب غازي بارد فوراً',
+          'عدم غسل الفم نهائياً'
+        ],
+        correct: 0,
+        explanation: 'المضمضة بالماء وبصقه بعد البخاخات المحتوية على كورتيكوستيرويد يقلل من الفطريات الفموية وتهيج الحلق.'
+      },
+      {
+        id: 'q3',
+        question: '٣. ما الفرق العام بين استنشاق بخاخ المسحوق الجاف (DPI) وبخاخ الرذاذ المضغوط (pMDI)؟',
+        options: [
+          'بخاخ DPI يعتمد على شهيق سريع وعميق لسحب المسحوق الجاف دون رجّ أو نفخ فيه',
+          'بخاخ DPI يُرجّ بعنف ويُنفخ فيه قبل الاستخدام',
+          'لا يوجد أي اختلاف بين الجهازين في طريقة الاستنشاق'
+        ],
+        correct: 0,
+        explanation: 'أجهزة المسحوق الجاف (DPI) تتطلب نفساً سريعاً وعميقاً لسحب المسحوق ويجب إبقاؤها جافة.'
+      },
+      {
+        id: 'q4',
+        question: '٤. أي من الحالات التالية تُعد علامة حمراء تستدعي طلب الرعاية الطارئة فوراً؟',
+        options: [
+          'ضيق نفس شديد أو صعوبة إكمال جملة أو زرقة الشفتين أو عدم التحسن بعد بخاخ الإغاثة',
+          'الانتهاء من تمرين التنفس الهادئ بنجاح',
+          'إغلاق النوافذ وقت العاصفة الترابية'
+        ],
+        correct: 0,
+        explanation: 'ضيق التنفس الشديد أو صعوبة الكلام أو زرقة الشفتين أو عدم التحسن علامات خطر تتطلب طوارئ فورية.'
+      }
+    ];
+
+    let state = {
+      activeTab: 'inhaler',
+      inhalerDevice: 'pmdi',
+      inhalerChecks: {},
+      symptomLogs: [],
+      triggerChecks: {},
+      selectedLessonId: MICRO_LESSONS[0].id,
+      quizScore: null
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab(state.activeTab);
+      renderAll();
+      applyLanguage();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    function loadState() {
+      try {
+        const sRaw = localStorage.getItem(STORAGE_KEYS.SYMPTOMS);
+        state.symptomLogs = sRaw ? JSON.parse(sRaw) : [];
+        if (!Array.isArray(state.symptomLogs)) state.symptomLogs = [];
+        state.symptomLogs = state.symptomLogs.filter(x => x && typeof x === 'object' && ![201,202,203].includes(Number(x.id)) && !String(x.note || '').includes('قراءة تجريبية')).map(x => ({...x, id: Number(x.id) || Date.now(), pef: Number(x.pef), best: x.best == null ? null : Number(x.best), dyspnea: Number(x.dyspnea) || 0, note: String(x.note || ''), time: String(x.time || ''), createdAt: x.createdAt || null}));
+      } catch (e) {
+        state.symptomLogs = [];
+      }
+
+      try {
+        const iRaw = localStorage.getItem(STORAGE_KEYS.INHALER);
+        if (iRaw) state.inhalerChecks = JSON.parse(iRaw);
+      } catch (e) {
+        // Keep defaults
+      }
+
+      try {
+        const tRaw = localStorage.getItem(STORAGE_KEYS.TRIGGERS);
+        if (tRaw) state.triggerChecks = JSON.parse(tRaw);
+      } catch (e) {
+        // Keep defaults
+      }
+
+      try {
+        const qRaw = localStorage.getItem(STORAGE_KEYS.QUIZ);
+        if (qRaw !== null) state.quizScore = JSON.parse(qRaw);
+      } catch (e) {
+        // Keep null
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SYMPTOMS, JSON.stringify(state.symptomLogs));
+        localStorage.setItem(STORAGE_KEYS.INHALER, JSON.stringify(state.inhalerChecks));
+        localStorage.setItem(STORAGE_KEYS.TRIGGERS, JSON.stringify(state.triggerChecks));
+        localStorage.setItem(STORAGE_KEYS.QUIZ, JSON.stringify(state.quizScore));
+      } catch (e) {
+        console.error('Nafas local storage is unavailable or full.', e);
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderInhalerTrainer();
+      renderSymptomHistory();
+      renderPefChart();
+      renderTriggerChecklist();
+      renderLessons();
+      renderQuiz();
+      renderSummaryPreview();
+      if (typeof applyLanguage === 'function') applyLanguage();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer bg-teal-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800';
+        }
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderKPIs() {
+      // Inhaler readiness
+      const steps = INHALER_STEPS[state.inhalerDevice];
+      const doneSteps = steps.filter((s) => !!state.inhalerChecks[s.id]).length;
+      document.getElementById('kpiInhalerVal').textContent = `${doneSteps} / ${steps.length}`;
+      document.getElementById('kpiInhalerBadge').textContent = state.inhalerDevice === 'pmdi' ? 'بخاخ pMDI' : 'بخاخ DPI';
+
+      // Latest PEF / Zone
+      const latest = state.symptomLogs[0];
+      const kpiZoneVal = document.getElementById('kpiZoneVal');
+      const kpiZoneBadge = document.getElementById('kpiZoneBadge');
+      if (latest) {
+        const z = classifyZone(latest.pef, latest.best, latest.dyspnea);
+        kpiZoneVal.innerHTML = `${latest.pef} <span class="text-xs font-semibold text-slate-500">L/min</span>`;
+        kpiZoneBadge.className = `inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${z.badgeClass}`;
+        kpiZoneBadge.textContent = z.shortLabel;
+      } else {
+        kpiZoneVal.innerHTML = `-- <span class="text-xs font-semibold text-slate-500">L/min</span>`;
+        kpiZoneBadge.className = 'inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700';
+        kpiZoneBadge.textContent = 'لا توجد قراءات';
+      }
+
+      // Trigger shield
+      const shieldDone = TRIGGER_CHECK_ITEMS.filter((t) => !!state.triggerChecks[t.id]).length;
+      document.getElementById('kpiShieldVal').textContent = `${shieldDone} / ${TRIGGER_CHECK_ITEMS.length}`;
+
+      // Quiz
+      const quizEl = document.getElementById('kpiQuizVal');
+      if (state.quizScore !== null) {
+        quizEl.textContent = `${Math.round((state.quizScore / QUIZ_QUESTIONS.length) * 100)}%`;
+      } else {
+        quizEl.textContent = '--%';
+      }
+    }
+
+    // Inhaler Trainer Functions
+    function selectInhalerDevice(device) {
+      state.inhalerDevice = device;
+      const btnP = document.getElementById('btnDevicePMDI');
+      const btnD = document.getElementById('btnDeviceDPI');
+      if (device === 'pmdi') {
+        btnP.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-xs';
+        btnD.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 hover:bg-teal-50 text-slate-700';
+      } else {
+        btnD.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-xs';
+        btnP.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 hover:bg-teal-50 text-slate-700';
+      }
+      renderAll();
+    }
+
+    function renderInhalerTrainer() {
+      const steps = INHALER_STEPS[state.inhalerDevice];
+      const doneCount = steps.filter((s) => !!state.inhalerChecks[s.id]).length;
+      const pct = Math.round((doneCount / steps.length) * 100);
+
+      document.getElementById('inhalerDeviceTitle').textContent =
+        state.inhalerDevice === 'pmdi'
+          ? 'خطوات بخاخ الرذاذ المضغوط (pMDI) مع المباعد إن وُجد'
+          : 'خطوات بخاخ المسحوق الجاف (DPI)';
+      document.getElementById('inhalerProgressLabel').textContent = `${doneCount} / ${steps.length} خطوات (${pct}%)`;
+      document.getElementById('inhalerProgressBar').style.width = `${pct}%`;
+
+      const container = document.getElementById('inhalerStepsContainer');
+      container.innerHTML = steps.map((item) => {
+        const checked = !!state.inhalerChecks[item.id];
+        return `
+          <button type="button" onclick="toggleInhalerStep('${item.id}')"
+            class="text-right rounded-2xl p-4 border-2 transition flex items-start gap-3.5 cursor-pointer ${checked
+              ? 'bg-teal-50/80 border-teal-400'
+              : 'bg-slate-50/70 hover:bg-white border-slate-200'}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold shrink-0 ${checked
+              ? 'bg-teal-600 text-white'
+              : 'bg-white border border-slate-300 text-respNavy-900'}">${item.step}</span>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-extrabold text-sm sm:text-base text-respNavy-900">${item.title}</p>
+                <i data-lucide="${checked ? 'check-circle-2' : 'circle'}" class="w-5 h-5 shrink-0 ${checked ? 'text-teal-600' : 'text-slate-400'}"></i>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleInhalerStep(id) {
+      state.inhalerChecks[id] = !state.inhalerChecks[id];
+      saveState();
+      renderAll();
+    }
+
+    // PEF & Symptom Traffic-Light Classification
+    function classifyZone(pef, best, dyspnea) {
+      const p = Number(pef);
+      const b = Number(best);
+      const d = Number(dyspnea) || 0;
+      if (!Number.isFinite(p) || p <= 0) return { level: 'unknown', shortLabel: 'غير مصنّف', label: 'لا يمكن تصنيف القراءة دون بيانات كافية', boxClass: 'bg-slate-50 border-slate-300 text-slate-900', badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200', action: 'أدخل أفضل قراءة شخصية موثقة من مقدم الرعاية لتفسير نسبة ذروة الجريان. لا تؤخر طلب المساعدة عند وجود أعراض خطرة.' };
+      if ((!Number.isFinite(b) || b <= 0) && d < 5) return { level: 'unknown', shortLabel: 'يلزم أفضل قراءة شخصية', label: 'لم يتم تحديد منطقة PEF', boxClass: 'bg-slate-50 border-slate-300 text-slate-900', badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200', action: 'أدخل أفضل قراءة شخصية موثقة من مقدم الرعاية لتصنيف المناطق. يعتمد التقييم أيضاً على الأعراض وخطة العمل الشخصية.' };
+      const ratio = Number.isFinite(b) && b > 0 ? p / b : NaN;
+
+      if ((Number.isFinite(ratio) && ratio < 0.5) || d >= 8) {
+        return {
+          level: 'red',
+          shortLabel: 'منطقة حمراء (خطر)',
+          label: 'تنبيه أحمر: منطقة الخطر التنفسي أو ضيق نفس شديد',
+          boxClass: 'bg-red-50 border-red-400 text-red-950',
+          badgeClass: 'bg-red-100 text-red-800 border border-red-200',
+          action: 'اتبع خطة الطوارئ المعتمدة من طبيبك فوراً، واجلس في وضعية مريحة، وتوجه للطوارئ أو اطلب الإسعاف إذا كان ضيق التنفس شديداً أو لم يتحسن.'
+        };
+      }
+      if ((Number.isFinite(ratio) && ratio < 0.8) || d >= 5) {
+        return {
+          level: 'yellow',
+          shortLabel: 'منطقة صفراء (تحذير)',
+          label: 'تنبيه أصفر: انخفاض في ذروة الجريان أو أعراض متوسطة',
+          boxClass: 'bg-amber-50 border-amber-400 text-amber-950',
+          badgeClass: 'bg-amber-100 text-amber-900 border border-amber-200',
+          action: 'راجع خطة العمل التنفسية مع طبيبك أو ممرض المتابعة، وابتعد عن المهيجات، وراقب الأعراض والقراءات بدقة.'
+        };
+      }
+      return {
+        level: 'green',
+        shortLabel: 'منطقة خضراء (مستقر)',
+        label: 'منطقة خضراء: استقرار تنفسي ضمن النطاق الجيد',
+        boxClass: 'bg-emerald-50 border-emerald-400 text-emerald-950',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+        action: 'استمر على خطتك الوقائية المعتادة وتقنية البخاخ الصحيحة وتجنب المهيجات.'
+      };
+    }
+
+    function previewZoneClassification() {
+      const pefVal = Number(document.getElementById('pefInput').value);
+      const bestVal = Number(document.getElementById('personalBestInput').value) || null;
+      const dyspneaVal = Number(document.getElementById('dyspneaInput').value) || 0;
+      const box = document.getElementById('zoneLiveFeedback');
+
+      if (!document.getElementById('pefInput').value || isNaN(pefVal) || pefVal <= 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const z = classifyZone(pefVal, bestVal, dyspneaVal);
+      box.classList.remove('hidden');
+      box.className = `mt-5 rounded-2xl p-4 sm:p-5 border-2 transition-all ${z.boxClass}`;
+      box.innerHTML = `
+        <p class="font-extrabold text-sm sm:text-base">${z.label}</p>
+        <p class="text-xs sm:text-sm mt-1 leading-relaxed">${z.action}</p>
+      `;
+    }
+
+    function handleSymptomSubmit(e) {
+      e.preventDefault();
+      const best = Number(document.getElementById('personalBestInput').value) || null;
+      const pef = Number(document.getElementById('pefInput').value);
+      const dyspnea = Number(document.getElementById('dyspneaInput').value) || 0;
+      const note = document.getElementById('symptomNotesInput').value.trim();
+
+      if (isNaN(pef) || pef <= 0) return;
+
+      const nowTime = new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' });
+      state.symptomLogs.unshift({
+        id: Date.now(),
+        pef,
+        best,
+        dyspnea,
+        note: note || 'متابعة يومية',
+        time: `اليوم • ${nowTime}`,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+
+      const z = classifyZone(pef, best, dyspnea);
+      if (z.level === 'red') {
+        triggerTopAlertBanner(z.label, z.action);
+      }
+
+      document.getElementById('pefInput').value = '';
+      document.getElementById('symptomNotesInput').value = '';
+      document.getElementById('zoneLiveFeedback').classList.add('hidden');
+      renderAll();
+    }
+
+    function deleteSymptomLog(id) {
+      state.symptomLogs = state.symptomLogs.filter((item) => item.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function clearSymptomLogs() {
+      state.symptomLogs = [];
+      saveState();
+      renderAll();
+    }
+
+    function triggerTopAlertBanner(title, body) {
+      const banner = document.getElementById('liveAlertBanner');
+      document.getElementById('liveAlertTitle').textContent = title;
+      document.getElementById('liveAlertBody').textContent = body;
+      banner.classList.remove('hidden');
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function dismissAlertBanner() {
+      document.getElementById('liveAlertBanner').classList.add('hidden');
+    }
+
+    function renderSymptomHistory() {
+      const tbody = document.getElementById('symptomHistoryBody');
+      if (!state.symptomLogs.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-500 text-sm font-semibold">
+              لا توجد قراءات مسجلة حالياً. أضف قراءة ذروة الجريان الزفيري أعلاه.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = state.symptomLogs.slice(0, 10).map((item) => {
+        const z = classifyZone(item.pef, item.best, item.dyspnea);
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-2 font-extrabold text-base text-respNavy-900 whitespace-nowrap">${item.pef} <span class="text-xs font-normal text-slate-500">L/min</span></td>
+            <td class="py-3 px-2 whitespace-nowrap">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${z.badgeClass}">${z.shortLabel}</span>
+            </td>
+            <td class="py-3 px-2 text-slate-700 font-bold whitespace-nowrap">${item.dyspnea} / 10</td>
+            <td class="py-3 px-2 text-slate-600 text-xs font-semibold">${escapeHTML(item.note)}</td>
+            <td class="py-3 px-2 text-slate-500 text-xs whitespace-nowrap">${escapeHTML(item.time)}</td>
+            <td class="py-3 px-2 text-center">
+              <button onclick="deleteSymptomLog(${item.id})" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition cursor-pointer" title="حذف">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPefChart() {
+      const container = document.getElementById('pefChartContainer');
+      const recent = [...state.symptomLogs].slice(0, 6).reverse();
+      if (recent.length < 2) {
+        container.innerHTML = `<p class="text-xs text-slate-500 font-semibold text-center py-8">أضف قراءتين على الأقل لعرض رسم منحنى ذروة الزفير.</p>`;
+        return;
+      }
+
+      const width = 380;
+      const height = 190;
+      const padX = 36;
+      const padTop = 20;
+      const padBottom = 28;
+      const maxVal = Math.max(500, ...recent.map((r) => r.pef));
+      const minVal = 100;
+
+      const getY = (v) => {
+        const clamped = Math.max(minVal, Math.min(maxVal, v));
+        const ratio = (clamped - minVal) / (maxVal - minVal);
+        return height - padBottom - ratio * (height - padTop - padBottom);
+      };
+
+      const getX = (idx) => {
+        const span = width - padX * 2;
+        return padX + (idx / (recent.length - 1)) * span;
+      };
+
+      const points = recent.map((r, i) => `${getX(i)},${getY(r.pef)}`).join(' ');
+      const circles = recent.map((r, i) => {
+        const cx = getX(i);
+        const cy = getY(r.pef);
+        const z = classifyZone(r.pef, r.best, r.dyspnea);
+        const fill = z.level === 'green' ? '#059669' : z.level === 'yellow' ? '#d97706' : '#dc2626';
+        return `
+          <g>
+            <circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" stroke="#ffffff" stroke-width="2" />
+            <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b192c">${r.pef}</text>
+            <text x="${cx}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#64748b">#${i + 1}</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto overflow-visible">
+          <polyline fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round" points="${points}" />
+          ${circles}
+        </svg>
+      `;
+    }
+
+    // Trigger Prevention Checklist
+    function renderTriggerChecklist() {
+      const container = document.getElementById('triggerChecklistContainer');
+      const done = TRIGGER_CHECK_ITEMS.filter((t) => !!state.triggerChecks[t.id]).length;
+      document.getElementById('shieldCountBadge').textContent = `${done} / ${TRIGGER_CHECK_ITEMS.length} منجز`;
+
+      container.innerHTML = TRIGGER_CHECK_ITEMS.map((item) => {
+        const checked = !!state.triggerChecks[item.id];
+        return `
+          <button type="button" onclick="toggleTriggerItem('${item.id}')"
+            class="text-right rounded-2xl p-3.5 border-2 transition flex items-start gap-3 cursor-pointer ${checked
+              ? 'bg-emerald-50/80 border-emerald-400'
+              : 'bg-slate-50/70 hover:bg-white border-slate-200'}">
+            <i data-lucide="${checked ? 'check-square' : 'square'}" class="w-5 h-5 mt-0.5 shrink-0 ${checked ? 'text-emerald-600' : 'text-slate-400'}"></i>
+            <span class="text-xs sm:text-sm font-bold text-respNavy-900 leading-relaxed">${item.text}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleTriggerItem(id) {
+      state.triggerChecks[id] = !state.triggerChecks[id];
+      saveState();
+      renderAll();
+    }
+
+    // Micro-Lessons & Quiz
+    function renderLessons() {
+      const grid = document.getElementById('lessonsGrid');
+      grid.innerHTML = MICRO_LESSONS.map((lesson) => {
+        const isSelected = lesson.id === state.selectedLessonId;
+        return `
+          <button type="button" onclick="selectLesson('${lesson.id}')"
+            class="text-right rounded-2xl p-4 border-2 transition flex flex-col justify-between cursor-pointer ${isSelected
+              ? 'bg-teal-600 text-white border-teal-700 shadow-md'
+              : 'bg-slate-50 hover:bg-teal-50/60 text-respNavy-900 border-slate-200'}">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-teal-100 text-teal-800'}">${lesson.badge}</span>
+              <h4 class="font-extrabold text-sm sm:text-base mt-2 leading-snug">${lesson.title}</h4>
+              <p class="text-xs mt-1.5 leading-relaxed ${isSelected ? 'text-teal-50' : 'text-slate-600'}">${lesson.summary}</p>
+            </div>
+            <span class="text-xs font-extrabold mt-3 inline-flex items-center gap-1 ${isSelected ? 'text-white' : 'text-teal-700'}">
+              <span>اقرأ النقاط التثقيفية</span>
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const active = MICRO_LESSONS.find((l) => l.id === state.selectedLessonId) || MICRO_LESSONS[0];
+      document.getElementById('activeLessonBox').innerHTML = `
+        <div class="flex items-center gap-2 text-teal-950 font-extrabold text-base sm:text-lg">
+          <i data-lucide="sparkles" class="w-5 h-5 text-teal-700"></i>
+          <span>${active.title}</span>
+        </div>
+        <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+          ${active.points.map((pt) => `
+            <li class="flex items-start gap-2">
+              <span class="text-teal-700 font-extrabold mt-0.5">✓</span>
+              <span>${pt}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    function selectLesson(id) {
+      state.selectedLessonId = id;
+      renderLessons();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const pill = document.getElementById('quizScorePill');
+
+      if (state.quizScore !== null) {
+        pill.className = 'bg-teal-100 text-teal-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full self-start sm:self-auto';
+        pill.textContent = `النتيجة: ${state.quizScore} من ${QUIZ_QUESTIONS.length}`;
+      } else {
+        pill.className = 'bg-slate-100 text-slate-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full self-start sm:self-auto';
+        pill.textContent = 'النتيجة: لم يُختبر بعد';
+      }
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q) => `
+        <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/50">
+          <p class="font-extrabold text-sm sm:text-base text-respNavy-900 mb-3">${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-400 cursor-pointer text-xs sm:text-sm font-semibold text-slate-800 transition">
+                <input type="radio" name="${q.id}" value="${idx}" class="mt-1 accent-teal-600 w-4 h-4" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="feedback-${q.id}" class="hidden mt-3 text-xs sm:text-sm font-bold rounded-xl p-3"></div>
+        </div>
+      `).join('');
+    }
+
+    function evaluateQuiz() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+        const fb = document.getElementById(`feedback-${q.id}`);
+        fb.classList.remove('hidden');
+
+        if (chosen && Number(chosen.value) === q.correct) {
+          score++;
+          fb.className = 'mt-3 text-xs sm:text-sm font-bold rounded-xl p-3 bg-emerald-50 text-emerald-900 border border-emerald-200';
+          fb.textContent = `إجابة صحيحة! ${q.explanation}`;
+        } else {
+          fb.className = 'mt-3 text-xs sm:text-sm font-bold rounded-xl p-3 bg-amber-50 text-amber-950 border border-amber-200';
+          fb.textContent = `توضيح تثقيفي: ${q.explanation}`;
+        }
+      });
+
+      state.quizScore = score;
+      saveState();
+      renderKPIs();
+      const pill = document.getElementById('quizScorePill');
+      pill.className = 'bg-teal-100 text-teal-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full self-start sm:self-auto';
+      pill.textContent = `النتيجة: ${score} من ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function resetQuiz() {
+      state.quizScore = null;
+      saveState();
+      renderQuiz();
+      renderKPIs();
+    }
+
+    // Nursing Follow-up Report Generation, Copy & Print
+    function buildSummaryText() {
+      const steps = INHALER_STEPS[state.inhalerDevice];
+      const inhalerDone = steps.filter((s) => !!state.inhalerChecks[s.id]).length;
+      const latest = state.symptomLogs[0];
+      const latestZone = latest ? classifyZone(latest.pef, latest.best, latest.dyspnea) : null;
+      const shieldDone = TRIGGER_CHECK_ITEMS.filter((t) => !!state.triggerChecks[t.id]).length;
+      const quizText = state.quizScore !== null ? `${state.quizScore}/${QUIZ_QUESTIONS.length}` : 'لم يُنجز';
+
+      return [
+        'ملخص المتابعة التثقيفية التنفسية — تطبيق نَفَسْ (Nafas)',
+        `تدريب البخاخ (${state.inhalerDevice.toUpperCase()}): ${inhalerDone} من ${steps.length} خطوات مكتملة`,
+        latest
+          ? `آخر قراءة ذروة زفير: ${latest.pef} L/min (${latestZone.shortLabel}، ضيق التنفس ${latest.dyspnea}/10 — ${latest.time})`
+          : 'آخر قراءة ذروة زفير: غير مسجلة',
+        `إجراءات الوقاية من المهيجات اليوم: ${shieldDone} من ${TRIGGER_CHECK_ITEMS.length}`,
+        `نتيجة الاختبار المعرفي: ${quizText}`,
+        'تنويه: أداة تثقيفية داعمة ولا تغني عن التقييم الطبي أو تعديل جرعات الأدوية والبخاخات.'
+      ].join('\n');
+    }
+
+    function renderSummaryPreview() {
+      const el = document.getElementById('inlineSummaryPreview');
+      if (el) {
+        el.textContent = buildSummaryText();
+      }
+    }
+
+    function openReportModal() {
+      const modal = document.getElementById('printReportModal');
+      document.getElementById('reportGeneratedDate').textContent = `تاريخ إعداد التقرير: ${new Date().toLocaleString('ar-JO')}`;
+
+      const steps = INHALER_STEPS[state.inhalerDevice];
+      const inhalerDone = steps.filter((s) => !!state.inhalerChecks[s.id]).length;
+      const latest = state.symptomLogs[0];
+      const latestZone = latest ? classifyZone(latest.pef, latest.best, latest.dyspnea) : null;
+      const shieldDone = TRIGGER_CHECK_ITEMS.filter((t) => !!state.triggerChecks[t.id]).length;
+
+      const recentRows = state.symptomLogs.slice(0, 6).map((s) => {
+        const z = classifyZone(s.pef, s.best, s.dyspnea);
+        return `<li class="flex justify-between border-b border-slate-100 py-1.5">
+          <span><strong>${s.pef} L/min</strong> — ضيق التنفس ${s.dyspnea}/10 (${escapeHTML(s.time)})</span>
+          <span class="font-bold">${z.shortLabel}</span>
+        </li>`;
+      }).join('');
+
+      document.getElementById('reportDynamicContent').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <span class="text-xs font-bold text-slate-500">آخر قراءة ذروة زفير</span>
+            <p class="text-lg font-extrabold text-respNavy-900 mt-0.5">${latest ? `${latest.pef} L/min` : '--'}</p>
+            <p class="text-xs font-bold text-teal-800 mt-0.5">${latestZone ? latestZone.shortLabel : 'لا يوجد'}</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <span class="text-xs font-bold text-slate-500">خطوات البخاخ (${state.inhalerDevice.toUpperCase()})</span>
+            <p class="text-lg font-extrabold text-respNavy-900 mt-0.5">${inhalerDone} / ${steps.length}</p>
+            <p class="text-xs text-slate-600 mt-0.5">تدريب عملي</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <span class="text-xs font-bold text-slate-500">الوقاية من المهيجات</span>
+            <p class="text-lg font-extrabold text-respNavy-900 mt-0.5">${shieldDone} / ${TRIGGER_CHECK_ITEMS.length}</p>
+            <p class="text-xs text-slate-600 mt-0.5">إجراءات اليوم</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-respNavy-900 mb-2">أحدث قراءات التنفس والأعراض الموثقة:</h4>
+          <ul class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm">
+            ${recentRows || '<li class="text-slate-500">لا توجد قراءات مسجلة.</li>'}
+          </ul>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function closeReportModal() {
+      document.getElementById('printReportModal').classList.add('hidden');
+    }
+
+    function openTeamModal() {
+      document.getElementById('teamModal').classList.remove('hidden');
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function closeTeamModal() {
+      document.getElementById('teamModal').classList.add('hidden');
+    }
+
+    // Bilingual interface: Arabic is the default; the language switch updates core navigation and controls.
+    let currentLanguage = localStorage.getItem('nafas_language_v1') || 'ar';
+    const bilingualText = {
+      'التثقيف الصحي • تمريض صحة البالغين والمجتمع':'Health Education • Adult & Community Nursing',
+      'طلاب مشروع التثقيف الصحي التمريضي:':'Nursing Health Education Project Team:',
+      'فريق المشروع':'Project Team','تقرير المتابعة / طباعة':'Follow-up Report / Print',
+      '١. مدرب البخاخات (pMDI / DPI)':'1. Inhaler Trainer (pMDI / DPI)',
+      '٢. سجل الأعراض وذروة الجريان':'2. Symptoms & Peak Flow',
+      '٣. المهيجات والغبار والطقس':'3. Triggers, Dust & Weather',
+      '٤. الدروس والاختبار المعرفي':'4. Lessons & Knowledge Quiz',
+      '٥. الطوارئ والتقرير التمريضي':'5. Emergency & Nursing Report',
+      'إدارة بياناتك':'Manage Your Data',
+      'البيانات محفوظة على هذا الجهاز فقط. أنشئ نسخة احتياطية لنقلها أو الاحتفاظ بها.':'Data is stored on this device only. Create a backup to keep or transfer it.',
+      'تصدير نسخة احتياطية':'Export Backup','استعادة نسخة':'Restore Backup',
+      'مدرب تقنية استخدام البخاخات التفاعلي (pMDI و DPI) وإرشادات المباعد (Spacer)':'Interactive Inhaler Technique Trainer (pMDI & DPI) and Spacer Guidance',
+      'سجل الأعراض وقياس ذروة الجريان الزفيري (PEF)':'Symptoms & Peak Expiratory Flow (PEF) Tracker',
+      'المهيجات والغبار والطقس':'Triggers, Dust & Weather',
+      'الدروس والاختبار المعرفي':'Lessons & Knowledge Quiz',
+      'الطوارئ والتقرير التمريضي':'Emergency & Nursing Report',
+      'أفضل قراءة شخصية (L/min)':'Personal Best Reading (L/min)',
+      'قراءة ذروة الزفير اليوم (L/min)':'Today’s Peak Expiratory Flow (L/min)',
+      'شدة ضيق التنفس (٠–١٠)':'Breathlessness Severity (0–10)',
+      'لا توجد قراءات مسجلة حالياً. أضف قراءة ذروة الجريان الزفيري أعلاه.':'No readings recorded yet. Add a peak flow reading above.',
+      'إجراءات الوقاية اليومية':'Daily Prevention Actions',
+      'التثقيف الصحي وسلامة التنفس لمرضى الربو والانسداد الرئوي المزمن':'Respiratory Health & Safety Education for Asthma and COPD',
+      'منصة تفاعلية لتدريب تقنية البخاخات، متابعة الأعراض وذروة الجريان الزفيري، الوقاية من المهيجات، والتواصل مع فريق التمريض':'An interactive platform for inhaler training, symptom and peak-flow tracking, trigger prevention, and nursing follow-up',
+      'تنويه سريري وتثقيفي:':'Clinical & Educational Disclaimer:',
+      'مدرب تقنية استخدام البخاخات التفاعلي (pMDI و DPI) وإرشادات المباعد (Spacer)':'Interactive Inhaler Technique Trainer (pMDI & DPI) and Spacer Guidance',
+      'الخطأ الشائع في تقنية الاستنشاق يقلل وصول الدواء إلى الشعب الهوائية؛ راجع الخطوات خطوة بخطوة وحدد ما أتممته للتدريب العملي.':'Incorrect inhaler technique can reduce medicine delivery to the airways. Review each step and mark completed training steps.',
+      'بخاخ الرذاذ المضغوط (pMDI)':'Pressurized Metered-Dose Inhaler (pMDI)',
+      'بخاخ المسحوق الجاف (DPI)':'Dry Powder Inhaler (DPI)',
+      'سجل القياسات والأعراض المحفوظة':'Saved Measurements & Symptom Log',
+      'مسح السجل':'Clear Log',
+      'منحنى ذروة الجريان الزفيري (L/min)':'Peak Expiratory Flow Trend (L/min)',
+      'سجل الأعراض وذروة الجريان':'Symptoms & Peak Flow Log',
+      'المهيجات والغبار والطقس':'Triggers, Dust & Weather',
+      'الدروس والاختبار المعرفي':'Lessons & Knowledge Quiz',
+      'خطوات الطوارئ الحمراء':'Red-Flag Emergency Steps',
+      'لا توجد قراءات مسجلة':'No readings recorded',
+      'لا توجد قراءات مسجلة حالياً. أضف قراءة ذروة الجريان الزفيري أعلاه.':'No readings recorded yet. Add a peak flow reading above.',
+      'أضف قراءة ذروة الجريان الزفيري أعلاه.':'Add a peak flow reading above.',
+      'إجراءات الوقاية من المهيجات اليوم:':'Daily trigger-prevention actions:',
+      'نتيجة الاختبار المعرفي:':'Knowledge quiz score:',
+      'آخر قراءة ذروة زفير: غير مسجلة':'Latest peak flow reading: Not recorded',
+      'غير مصنّف':'Unclassified',
+      'يلزم أفضل قراءة شخصية':'Personal best required',
+      'تنبيه أحمر: منطقة الخطر التنفسي أو ضيق نفس شديد':'Red alert: Respiratory danger zone or severe breathlessness',
+      'تنبيه أصفر: انخفاض في ذروة الجريان أو أعراض متوسطة':'Yellow alert: Reduced peak flow or moderate symptoms',
+      'منطقة خضراء: استقرار تنفسي ضمن النطاق الجيد':'Green zone: Respiratory status within the expected range',
+      'نتيجة الاختبار المعرفي':'Knowledge Quiz Score',
+      'إتقان خطوات البخاخ':'Inhaler Technique Progress',
+      'حسناً':'OK','إغلاق':'Close','نسخ الملخص':'Copy Summary','نسخ النص':'Copy Text',
+      'طباعة / حفظ PDF':'Print / Save PDF','إخفاء':'Dismiss'
+    };
+    let originalTextNodes = new Map();
+    function applyLanguage() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) if (!originalTextNodes.has(walker.currentNode)) originalTextNodes.set(walker.currentNode, walker.currentNode.nodeValue);
+      for (const [node, original] of originalTextNodes) {
+        if (!node.isConnected) continue;
+        const key = original.trim();
+        if (!key) continue;
+        const translated = bilingualText[key];
+        if (currentLanguage === 'en' && translated) node.nodeValue = original.replace(key, translated);
+        else if (currentLanguage === 'ar') node.nodeValue = original;
+      }
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+      const toggle = document.getElementById('languageToggle');
+      if (toggle) toggle.textContent = currentLanguage === 'ar' ? 'English' : 'العربية';
+      const title = document.getElementById('dataToolsTitle');
+      const hint = document.getElementById('dataToolsHint');
+      if (title) title.textContent = currentLanguage === 'ar' ? 'إدارة بياناتك' : 'Manage Your Data';
+      if (hint) hint.textContent = currentLanguage === 'ar' ? 'البيانات محفوظة على هذا الجهاز فقط. أنشئ نسخة احتياطية لنقلها أو الاحتفاظ بها.' : 'Data is stored on this device only. Create a backup to keep or transfer it.';
+      document.getElementById('backupFileInput')?.setAttribute('aria-label', currentLanguage === 'ar' ? 'استعادة نسخة احتياطية' : 'Restore backup');
+      localStorage.setItem('nafas_language_v1', currentLanguage);
+    }
+    function toggleLanguage() { currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar'; applyLanguage(); }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function backupPayload() {
+      return { app: 'Nafas', schemaVersion: 1, exportedAt: new Date().toISOString(), data: {
+        symptoms: state.symptomLogs, inhalerChecks: state.inhalerChecks, triggerChecks: state.triggerChecks,
+        quizScore: state.quizScore, inhalerDevice: state.inhalerDevice, language: currentLanguage
+      }};
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(backupPayload(), null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = `nafas-backup-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showBackupFeedback(currentLanguage === 'ar' ? 'تم تنزيل النسخة الاحتياطية.' : 'Backup downloaded.');
+    }
+    function importBackup(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const payload = JSON.parse(String(reader.result || ''));
+          const d = payload?.data;
+          if (payload?.app !== 'Nafas' || payload?.schemaVersion !== 1 || !d || !Array.isArray(d.symptoms) || typeof d.inhalerChecks !== 'object' || typeof d.triggerChecks !== 'object') throw new Error('Invalid backup');
+          if (!confirm(currentLanguage === 'ar' ? 'ستُستبدل البيانات الحالية بالبيانات الموجودة في النسخة. هل تريد المتابعة؟' : 'Current data will be replaced by this backup. Continue?')) return;
+          state.symptomLogs = d.symptoms.map(x => ({...x, id:Number(x.id) || Date.now(), pef:Number(x.pef), best:x.best == null ? null : Number(x.best), dyspnea:Number(x.dyspnea) || 0, note:String(x.note || ''), time:String(x.time || '')}));
+          state.inhalerChecks = d.inhalerChecks || {}; state.triggerChecks = d.triggerChecks || {};
+          state.inhalerDevice = d.inhalerDevice === 'dpi' ? 'dpi' : 'pmdi';
+          state.quizScore = Number.isInteger(d.quizScore) ? d.quizScore : null;
+          currentLanguage = d.language === 'en' ? 'en' : 'ar'; saveState(); renderAll(); applyLanguage();
+          showBackupFeedback(currentLanguage === 'ar' ? 'تمت استعادة النسخة الاحتياطية بنجاح.' : 'Backup restored successfully.');
+        } catch (err) { showBackupFeedback(currentLanguage === 'ar' ? 'تعذر استعادة الملف. تأكد أنه نسخة Nafas صحيحة.' : 'Could not restore file. Please choose a valid Nafas backup.', true); }
+        event.target.value = '';
+      };
+      reader.onerror = () => showBackupFeedback(currentLanguage === 'ar' ? 'تعذر قراءة الملف.' : 'Could not read the file.', true);
+      reader.readAsText(file);
+    }
+    function showBackupFeedback(message, isError=false) {
+      const el = document.getElementById('backupFeedback'); if (!el) return;
+      el.textContent = message; el.classList.remove('hidden','text-teal-800','text-red-700');
+      el.classList.add(isError ? 'text-red-700' : 'text-teal-800');
+    }
+
+    function copySummaryToClipboard() {
+      const text = buildSummaryText();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'absolute';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        const msg = document.getElementById('copyFeedbackMsg');
+        if (msg) {
+          msg.classList.remove('hidden');
+          setTimeout(() => msg.classList.add('hidden'), 4000);
+        }
+      } catch (e) {
+        // Silent fallback
+      }
+      document.body.removeChild(tempArea);
+    }
+  </script>
+</body>
+</html>
